@@ -231,6 +231,17 @@ body{background-color:#f7f0df;background-image:repeating-linear-gradient(0deg,tr
 .roadtripHero .sightingSketch{margin-right:3%;text-shadow:0 1px 3px #163b4c}
 @media(max-width:780px){.roadtripHero .sightingNote>span{font-size:.73rem}.roadtripHero .sightingNote strong{font-size:1rem}.roadtripHero .sightingSketch{margin-right:0}.roadtripHero .sightingNote small{font-size:.59rem}}
 .chart #chart svg{max-height:305px;height:auto;margin:0 auto}.hourChartScroll{overflow-x:auto;overscroll-behavior-inline:contain}.hourChartScroll svg{display:block;min-width:620px}@media(max-width:700px){.chart #chart svg{max-height:none}}
+
+@keyframes dolphinBreach{
+  0%,52%,100%{transform:translate(0,0) rotate(0deg)}
+  65%{transform:translate(4px,-16px) rotate(-5deg)}
+  76%{transform:translate(8px,-22px) rotate(1deg)}
+  90%{transform:translate(3px,-8px) rotate(4deg)}
+}
+@keyframes dolphinRipples{0%,52%,100%{opacity:1}65%,76%{opacity:.28}90%{opacity:.85}}
+.dolphinLeap{transform-box:fill-box;transform-origin:center;animation:dolphinBreach 5.8s ease-in-out infinite}
+.dolphinSplash{animation:dolphinRipples 5.8s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.dolphinLeap,.dolphinSplash{animation:none!important}}
 </style></head><body><main>
 <header class="mast"><strong>MUM’S FOIL FORECAST</strong><button id="refresh">Refresh forecast</button></header>
 <section class="hero roadtripHero"><div class="posterScene"><svg class="sunsetScene" viewBox="0 0 900 290" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
@@ -278,15 +289,15 @@ body{background-color:#f7f0df;background-image:repeating-linear-gradient(0deg,tr
 <path d="M91 61Q119 31 145 45L174 78Q146 67 123 79Q112 87 107 99L102 78Z" fill="#d99b7d"/><path d="M91 61Q128 56 174 78M123 79Q133 58 144 45" fill="none"/>
 </g>
 <!-- dolphin jumping away from the rider -->
-<g transform="translate(510 111) rotate(-9) scale(.70)" stroke="#163f50" stroke-width="2.6" stroke-linejoin="round">
+<g transform="translate(510 111) rotate(-9) scale(.70)" stroke="#163f50" stroke-width="2.6" stroke-linejoin="round"><g class="dolphinLeap">
 <path d="M0 91Q16 76 19 53Q26 24 56 17Q82 8 105 34Q111 40 126 41Q134 44 127 49Q117 55 103 50Q82 59 61 70Q40 88 22 99Z" fill="#8eb7ba"/>
 <path d="M47 21Q42 5 56-5Q57 8 72 16Z" fill="#8eb7ba"/>
 <path d="M83 58Q76 77 62 82L65 67Z" fill="#8eb7ba"/>
 <path d="M24 96Q11 116-7 111Q-5 100 8 94Q-10 92-17 80Q-1 76 15 85Z" fill="#8eb7ba"/>
 <path d="M27 86Q46 66 71 54Q94 43 105 49Q80 63 61 70Q40 88 22 99Z" fill="#e3e8db" stroke="none"/>
 <circle cx="96" cy="33" r="2.8" fill="#163f50" stroke="none"/><path d="M111 45q6 4 13 1" fill="none" stroke-linecap="round"/><ellipse cx="92" cy="43" rx="4" ry="2.7" fill="#d99b7d" stroke="none"/>
-</g>
-<path d="M523 198l-10-6m15 10-3 8m16-13 7 5" stroke="#e9e4d1" stroke-width="2" stroke-linecap="round"/>
+</g></g>
+<path class="dolphinSplash" d="M523 198l-10-6m15 10-3 8m16-13 7 5" stroke="#e9e4d1" stroke-width="2" stroke-linecap="round"/>
 <path d="M600 245 Q620 234 620 217 Q619 201 600 190 M600 190 q3 7 3 13 M600 190 q8 0 14 4" fill="none" stroke="#f3ad84" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect width="900" height="290" fill="url(#printGrain)" opacity=".7"/>
 </svg></div><div class="heroCopy"><span class="eyebrow">AUCKLAND · AOTEAROA</span><h1>For more days<br><span>on the water.</span></h1><p class="heroQuote">Life begins at 12 knots</p></div><a class="sightingSketch" href="https://www.facebook.com/groups/361229667368837/" target="_blank" rel="noopener" aria-label="Whale and dolphin watch. Last reported sighting 9 December 2026. Open local Facebook group."><span class="sightingNote"><span>Last reported sighting</span><strong><time datetime="2026-12-09">9 Dec 2026</time></strong><small>Whangaparāoa watch · alerts in test</small></span></a><figure class="postcard"><img src="mum-portrait.jpg" alt="Mum smiling at the beach with her foil board" width="750" height="1000"><figcaption>Mum, in her element</figcaption><div class="practiceNote"><strong>Working on…</strong><ul><li>Foot swaps</li><li>Toeside</li><li>Tacks</li></ul></div></figure></section><section class="windowBand"><p class="match" id="best" role="status">Checking the wind…</p><p id="why">Auckland local time · Forecasts, not live observations</p></section>
 <nav class="forecastSources" aria-label="Mum’s favourite forecast sources"><span>My forecast checks:</span><a class="action" href="https://www.metservice.com/marine/recreational/locations/hauraki" target="_blank" rel="noopener">MetService · Hauraki Gulf ↗</a><a class="action" href="https://www.metservice.com/marine/recreational/locations/waitemata" target="_blank" rel="noopener">MetService · Waitematā ↗</a><a class="action" href="https://www.predictwind.com/" target="_blank" rel="noopener">PredictWind ↗</a></nav><div class="head"><h2>Look ahead</h2><small id="updated" role="status">Loading 7-day forecast…</small></div><div id="week" class="week" aria-label="Select forecast day"></div>
