@@ -184,25 +184,104 @@ body{background-color:#f7f0df;background-image:repeating-linear-gradient(0deg,tr
 .oceanDivider{border-radius:0}
 .compactWindy{background:transparent;border-color:#c5c5af}
 @media(max-width:500px){.hero{padding-inline:4px}.mast strong{font-size:1.05rem}.communityFeature{gap:10px}.communityFeature img{max-height:190px}.grid .card{padding:13px}.verdict strong{font-size:.9rem}.womenFly h3{font-size:1.48rem}}
+
+/* Surf road-trip postcard proposal */
+.roadtripHero{isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.38fr);grid-template-rows:1fr auto;grid-template-areas:"copy photo" "sighting photo";gap:8px 32px;align-items:start;padding:34px 36px 32px;margin:20px 0;border:0;border-radius:2px;background:#174e65;min-height:450px;overflow:hidden;box-shadow:none}
+.roadtripHero .posterScene{position:absolute;z-index:-1;inset:auto 0 0 0;height:75%;pointer-events:none;overflow:hidden}
+.roadtripHero .sunsetScene{width:100%;height:100%;display:block;position:absolute;bottom:0;left:0}
+.roadtripHero .heroCopy{position:relative;align-self:start;max-width:620px;z-index:2}
+.roadtripHero .eyebrow{color:#cfddd9;letter-spacing:.2em;font-size:.68rem}
+.roadtripHero h1{font-size:clamp(3rem,6vw,5.4rem);line-height:.97;color:#f8ecd1;margin:.2em 0 .24em;letter-spacing:-.045em}
+.roadtripHero h1 span{color:#b1d3ce}
+.roadtripHero .heroQuote{font-size:1rem;letter-spacing:.01em;color:#f1ccac;margin:0}
+.roadtripHero .postcard{width:100%;max-width:252px;align-self:start;justify-self:end;padding:9px;background:#f9efda;border-color:#f1dfbd;box-shadow:6px 7px 0 #163d4d66;transform:rotate(4deg);z-index:3}
+.roadtripHero .postcard img{aspect-ratio:3/4;object-fit:contain;background:#8fb4bb}
+.roadtripHero .postcard:before{width:36%;left:31%;background:#c7d8c4;opacity:.85}
+.roadtripHero .postcard figcaption{font-size:.76rem}
+.roadtripHero .sightingSketch{position:relative;align-self:end;justify-self:end;padding:8px 10px;text-align:left;margin-right:6%;margin-bottom:0;background:transparent;transform:rotate(-2deg);z-index:2;border-radius:0;box-shadow:none;text-shadow:0 1px 2px #103b4e,0 0 5px #103b4e}
+.roadtripHero .sightingNote,.roadtripHero .sightingNote strong{color:#f9ebce}
+.roadtripHero .sightingNote>span,.roadtripHero .sightingNote small{color:#c9e0dc}
+.roadtripHero .sightingNote strong{font-size:1.02rem}
+.roadtripHero .sightingNote small{font-size:.62rem}
+.roadtripHero .practiceNote{border-top-color:#d6c6a7}
+.mast{border-bottom:1px solid #397d8b}
+#comparison:empty{display:none}
+@media(max-width:780px){.roadtripHero{gap:8px 12px;min-height:340px;padding:23px 18px 22px;grid-template-columns:minmax(0,1fr) minmax(0,.63fr)}
+.roadtripHero h1{font-size:clamp(1.65rem,6.4vw,3rem);line-height:1.03}
+.roadtripHero .heroQuote{font-size:.83rem}
+.roadtripHero .eyebrow{font-size:.55rem}
+.roadtripHero .postcard{max-width:194px;padding:6px;align-self:start}
+.roadtripHero .posterScene{height:55%;width:100%}
+.roadtripHero .sunsetScene{width:140%;max-width:initial;left:-7%}
+.roadtripHero .sightingSketch{justify-self:start;margin:0 0 0 7px;padding:5px 7px}
+.roadtripHero .sightingNote strong{font-size:.85rem}.roadtripHero .sightingNote span{font-size:.62rem}
+}
+@media(max-width:500px){.roadtripHero{min-height:390px;padding:16px 12px 16px;gap:8px 8px;grid-template-areas:"copy photo" "sighting sighting";grid-template-rows:1fr auto}
+.roadtripHero .posterScene{height:40%;width:100%}.roadtripHero .sunsetScene{width:100%;left:0;preserveAspectRatio:xMidYMax meet}.roadtripHero .sightingSketch{justify-self:end}
+.roadtripHero .postcard{transform:rotate(2deg);padding:5px}
+.roadtripHero .sightingSketch{padding:4px 5px;max-width:100%;margin:0}
+.roadtripHero .sightingNote small{font-size:.52rem}
+.roadtripHero .practiceNote ul{font-size:.65rem}
+.roadtripHero .postcard figcaption{font-size:.62rem}
+}
 </style></head><body><main>
 <header class="mast"><strong>MUM’S FOIL FORECAST</strong><button id="refresh">Refresh forecast</button></header>
-<section class="hero"><div class="heroCopy"><span class="eyebrow">AUCKLAND · AOTEAROA</span><h1>For more days<br><span>on the water.</span></h1><p class="heroQuote">“Adults need to play more!”</p><svg class="heroWaves" viewBox="0 0 250 20" width="250" height="20" aria-hidden="true"><path d="M0 6 Q16 -1 32 6 T64 6 T96 6 T128 6 T160 6 T192 6 T224 6 T250 6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M0 15 Q16 8 32 15 T64 15 T96 15 T128 15 T160 15 T192 15 T224 15 T250 15" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></div><a class="sightingSketch" href="https://www.facebook.com/groups/361229667368837/" target="_blank" rel="noopener" aria-label="Whale and dolphin watch. Last reported sighting 9 December 2026. Open local Facebook group.">
-<svg class="sightingArt" viewBox="0 0 270 155" aria-hidden="true">
-<g fill="none" stroke="#397d8b" stroke-width="2" stroke-linecap="round"><path d="M4 115q13-6 26 0t26 0t26 0t26 0m13 0q16-6 32 0t32 0t32 0t31 0"/><path d="M33 125q13-5 26 0t26 0m45 1q13-5 26 0t26 0m26-1q9-4 18 0t18 0"/></g>
-<g transform="translate(95 3) scale(-.78 .78)"><g class="sketchRider" stroke="#174e65" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-<path d="M29 123Q47 127 76 123Q85 122 83 126Q74 132 32 129Z" fill="#174e65" stroke="none"/><path d="M55 129l-2 19m-8 1q10 3 20-1" fill="none"/>
-<path d="M55 88l-7 15 13 8-6 12M48 103l-8 20M54 91l13 2 10-10M54 91l-1-12 16-7" fill="none"/><circle cx="55" cy="81" r="5" fill="#174e65" stroke="none"/><path d="M67 72Q83 53 104 67L120 84Q98 81 79 87L69 96Q68 82 67 72Z" fill="#d98d74"/><path d="M68 73q16 1 50 11M79 87Q84 77 90 64" fill="none" stroke-width="1.4"/>
-</g></g>
-<g class="sketchDolphin" stroke="#174e65" stroke-width="1.8" stroke-linejoin="round">
-<path d="M117 105Q130 90 133 76Q139 51 158 43Q177 32 197 39Q211 44 217 54Q220 58 231 59Q238 61 234 65Q229 69 216 68Q205 70 196 75Q177 91 157 99L137 113Q130 112 117 105Z" fill="#6b9ea8"/>
-<path d="M160 43Q155 28 168 19Q169 32 183 37Z" fill="#6b9ea8"/>
-<path d="M194 76Q191 92 176 99Q179 85 180 82Z" fill="#6b9ea8"/>
-<path d="M137 109Q128 124 112 122Q113 113 123 108Q108 108 103 99Q117 94 131 101Z" fill="#6b9ea8"/>
-<path d="M143 95Q160 78 183 68Q201 57 214 66Q204 72 196 75Q177 91 157 99L137 113Z" fill="#e4ede6" stroke="none"/>
-<circle cx="207" cy="53" r="2.6" fill="#174e65" stroke="none"/><circle cx="207.7" cy="52.1" r=".8" fill="#fffdf5" stroke="none"/><path d="M215 63q7 3 13 1" fill="none" stroke-linecap="round"/><ellipse cx="202" cy="63" rx="4" ry="2.5" fill="#d98d74" opacity=".8" stroke="none"/>
-</g><g class="sketchSplash" fill="none" stroke="#397d8b" stroke-width="2" stroke-linecap="round"><path d="M110 115l-7-8m-4 13-9-3m42 5 5 7m10-10 8 2"/></g>
-<path d="M248 117Q261 86 241 76m0 0 1 10m-1-10 11 2" stroke="#c36452" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-</svg><span class="sightingNote"><span>Last reported sighting</span><strong><time datetime="2026-12-09">9 Dec 2026</time></strong><small>Whangaparāoa watch · alerts in test</small></span></a><figure class="postcard"><img src="mum-portrait.jpg" alt="Mum smiling at the beach with her foil board" width="750" height="1000"><figcaption>Mum, in her element</figcaption><div class="practiceNote"><strong>Working on…</strong><ul><li>Foot swaps</li><li>Toeside</li><li>Tacks</li></ul></div></figure></section><section class="windowBand"><p class="match" id="best" role="status">Checking the wind…</p><p id="why">Auckland local time · Forecasts, not live observations</p></section>
+<section class="hero roadtripHero"><div class="posterScene"><svg class="sunsetScene" viewBox="0 0 900 290" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><pattern id="printGrain" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".5" fill="#f1e5c7" opacity=".23"/><circle cx="5" cy="4" r=".5" fill="#122f3c" opacity=".15"/></pattern></defs>
+<circle cx="631" cy="83" r="60" fill="#d99b7d"/><path d="M591 39H671M580 53H682M574 68H688M571 83H691M574 98H688" stroke="#174e65" stroke-width="3" opacity=".32"/>
+<path d="M0 146L90 135 148 147 215 126 280 140 346 120 425 143 495 119 564 144 626 123 685 141 731 116 804 141 900 129V290H0Z" fill="#376e7d"/>
+<path d="M0 166Q160 150 300 178T550 169T770 168T900 171V290H0Z" fill="#74a9af"/>
+<path d="M0 194Q110 175 235 198T478 198T720 194T900 184V290H0Z" fill="#246b7c"/>
+<path d="M-10 225Q118 190 260 224T532 220T785 209T925 220V290H0Z" fill="#1f596c"/>
+<path d="M19 178Q110 166 195 178M258 181Q348 193 431 182M565 176Q633 163 701 172M729 194Q789 185 866 190M277 222Q363 228 419 218M710 252Q792 241 860 251M371 258Q420 251 469 254M702 219L762 212" fill="none" stroke="#dbe2d1" stroke-width="2.4" stroke-linecap="round" opacity=".78"/>
+<path d="M0 254Q57 206 142 217Q232 221 277 256Q321 284 392 290H0Z" fill="#e4d0a6"/>
+<path d="M0 258Q91 212 170 232T292 270" fill="none" stroke="#f6ebd3" stroke-width="4"/>
+<path d="M20 270l25 -9m22 7 29 -12m90 14 28 -5m-99 15 22 -7" stroke="#ad825e" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+<g transform="translate(53 151) scale(.70)" stroke="#173f50" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">
+<!-- Original illustration inspired by the silver high-roof Hiace ZX Grande -->
+<path d="M14 36Q15 17 27 13L151 11Q176 12 181 30L188 52 214 66 233 75 241 86V116Q241 125 228 127H15L7 118V45Z" fill="#c5cdd0"/>
+<!-- Distinctive rounded fibreglass high roof above the original cab -->
+<path d="M14 36Q13 13 29 8L149 6Q175 6 190 22L192 34Q193 40 182 42L15 42Z" fill="#dee2de"/>
+<path d="M20 28Q18 17 32 13L151 12Q170 12 178 25" fill="none" stroke="#f0efe5" stroke-width="2.2"/>
+<!-- tinted passenger and sliding door windows -->
+<path d="M22 47H117Q123 47 123 53V76Q123 80 118 80H22Q18 80 18 76V51Q18 47 22 47Z" fill="#365c6b"/>
+<path d="M29 51H66V75H29Z M71 51h47v24H71Z" fill="#608795" stroke="none"/>
+<path d="M133 47h42l20 23 10 9h-72Z" fill="#365c6b"/>
+<path d="M139 51h32l20 23h-52Z" fill="#9bb5bb" stroke="none"/>
+<path d="M200 70l18 4 14 8v27h-20l-5-13Z" fill="#bac7c9"/>
+<path d="M8 91h215v12H8" fill="#b2bec2" stroke="none"/>
+<path d="M128 43v82M77 43v82M192 81v42M136 85h12M84 85h12" fill="none" stroke-width="1.7"/>
+<path d="M209 87l22 1 4 8-17 1Z" fill="#f3e7cb"/>
+<path d="M8 87h7v12H8Z" fill="#d99b7d" stroke="none"/>
+<path d="M214 109h27v12q-2 7-12 7h-15Z" fill="#264b59"/>
+<path d="M10 114h21M68 124h114" stroke="#627f89" stroke-width="4"/>
+<circle cx="47" cy="125" r="18" fill="#193f50"/><circle cx="47" cy="125" r="10" fill="#d9e1dd"/><circle cx="195" cy="125" r="18" fill="#193f50"/><circle cx="195" cy="125" r="10" fill="#d9e1dd"/>
+<path d="M42 125h10M47 120v10M190 125h10M195 120v10" stroke="#708b91" stroke-width="1.8"/>
+<!-- roof rack and board -->
+<path d="M38 5h117M47 5V-2m96 7V-2" fill="none" stroke="#183e4d"/>
+<path d="M23 -5q18-7 36-7h102q16 1 22 6-10 6-28 6H51Q33 -1 23 -5Z" fill="#edd1aa"/>
+<path d="M53 -7h99" stroke="#b75b47" stroke-width="2" />
+<path d="M107 -12v-10m-20-2 37 0" fill="none" stroke="#e9dec4" stroke-width="3"/>
+</g>
+<!-- wingfoiler, with a proper curved wing and foil -->
+<g transform="translate(320 110) scale(.79)" stroke="#163f50" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+<path d="M52 140q25 4 64-2 12 1 7 5-30 10-73 2Z" fill="#f4e5ca"/><path d="M85 148v26m-14 0q13 3 28-1" fill="none" stroke="#f4e5ca" stroke-width="3.4"/>
+<path d="M81 96l-8 20 15 23M73 116l-10 22M79 98l21 -12 19 1M78 98l-4-20 16-16" fill="none" stroke="#f1e4c6" stroke-width="5"/>
+<circle cx="79" cy="85" r="7" fill="#f1e4c6" stroke="#163f50"/><path d="M75 80q3-8 10-5l2 4" fill="#c8d2d1"/>
+<path d="M91 61Q119 31 145 45L174 78Q146 67 123 79Q112 87 107 99L102 78Z" fill="#d99b7d"/><path d="M91 61Q128 56 174 78M123 79Q133 58 144 45" fill="none"/>
+</g>
+<!-- dolphin jumping away from the rider -->
+<g transform="translate(510 111) rotate(-9) scale(.70)" stroke="#163f50" stroke-width="2.6" stroke-linejoin="round">
+<path d="M0 91Q16 76 19 53Q26 24 56 17Q82 8 105 34Q111 40 126 41Q134 44 127 49Q117 55 103 50Q82 59 61 70Q40 88 22 99Z" fill="#8eb7ba"/>
+<path d="M47 21Q42 5 56-5Q57 8 72 16Z" fill="#8eb7ba"/>
+<path d="M83 58Q76 77 62 82L65 67Z" fill="#8eb7ba"/>
+<path d="M24 96Q11 116-7 111Q-5 100 8 94Q-10 92-17 80Q-1 76 15 85Z" fill="#8eb7ba"/>
+<path d="M27 86Q46 66 71 54Q94 43 105 49Q80 63 61 70Q40 88 22 99Z" fill="#e3e8db" stroke="none"/>
+<circle cx="96" cy="33" r="2.8" fill="#163f50" stroke="none"/><path d="M111 45q6 4 13 1" fill="none" stroke-linecap="round"/><ellipse cx="92" cy="43" rx="4" ry="2.7" fill="#d99b7d" stroke="none"/>
+</g>
+<path d="M523 198l-10-6m15 10-3 8m16-13 7 5" stroke="#e9e4d1" stroke-width="2" stroke-linecap="round"/>
+<rect width="900" height="290" fill="url(#printGrain)" opacity=".7"/>
+</svg></div><div class="heroCopy"><span class="eyebrow">AUCKLAND · AOTEAROA</span><h1>For more days<br><span>on the water.</span></h1><p class="heroQuote">“Adults need to play more!”</p></div><a class="sightingSketch" href="https://www.facebook.com/groups/361229667368837/" target="_blank" rel="noopener" aria-label="Whale and dolphin watch. Last reported sighting 9 December 2026. Open local Facebook group."><span class="sightingNote"><span>Last reported sighting ↗</span><strong><time datetime="2026-12-09">9 Dec 2026</time></strong><small>Whangaparāoa watch · alerts in test</small></span></a><figure class="postcard"><img src="mum-portrait.jpg" alt="Mum smiling at the beach with her foil board" width="750" height="1000"><figcaption>Mum, in her element</figcaption><div class="practiceNote"><strong>Working on…</strong><ul><li>Foot swaps</li><li>Toeside</li><li>Tacks</li></ul></div></figure></section><section class="windowBand"><p class="match" id="best" role="status">Checking the wind…</p><p id="why">Auckland local time · Forecasts, not live observations</p></section>
 <nav class="forecastSources" aria-label="Mum’s favourite forecast sources"><span>My forecast checks:</span><a class="action" href="https://www.metservice.com/marine/recreational/locations/hauraki" target="_blank" rel="noopener">MetService · Hauraki Gulf ↗</a><a class="action" href="https://www.metservice.com/marine/recreational/locations/waitemata" target="_blank" rel="noopener">MetService · Waitematā ↗</a><a class="action" href="https://www.predictwind.com/" target="_blank" rel="noopener">PredictWind ↗</a></nav><div class="head"><h2>Look ahead</h2><small id="updated" role="status">Loading 7-day forecast…</small></div><div id="week" class="week" aria-label="Select forecast day"></div>
 <div class="head" style="margin:6px 0 10px"><h2>Your spots</h2><small id="dayLabel"></small></div><div class="hourOverview"><span id="hourLabel">Tap an hour to compare all three spots.</span><button id="dayOverview" type="button" aria-pressed="true">Day overview</button></div><p class="sharedKey"><strong>✓ Teal</strong> = both forecasts match wind and tide preferences. Gustiness = peak gust minus minimum wind; gusts are shown for reference. Earlier hours are forecasts, not observations. Full day graph below.</p><section id="spots" class="grid"></section>
 
@@ -378,8 +457,7 @@ const selectedIndex=chosenHour===null?-1:a.findIndex(r=>Number(r.t.slice(11,13))
 const cursor=selectedIndex<0?'':'<line x1="'+x(selectedIndex)+'" x2="'+x(selectedIndex)+'" y1="32" y2="200" stroke="#1d5868" stroke-width="1.5"/>';
 const points=key=>a.map((r,i)=>x(i)+','+y(r[key])).join(' ');const other=a.flatMap((r,i)=>map.has(r.t)?[x(i)+','+y(map.get(r.t).w)]:[]).join(' ');const ticks=a.map((r,i)=>i%4===0?'<text x="'+x(i)+'" y="227" text-anchor="middle">'+clock(r.t).replace(':00','')+'</text>':'').join('');
 $('chart').innerHTML='<div class="legend"><b style="color:#226d84">━━ '+name+' wind</b><b style="color:#bf6554">┄┄ Gusts</b><b style="color:#8b82aa">··· '+modelNames[1-m]+' wind</b><b style="color:#46795c">■ Match</b></div><svg viewBox="0 0 630 240" role="img" aria-label="Hourly model wind and gust forecast; exact numbers in table" font-size="13" fill="#526966">' +spans+grids+ticks+cursor+'<polyline points="'+points('w')+'" fill="none" stroke="#226d84" stroke-width="3"/><polyline points="'+points('g')+'" fill="none" stroke="#bf6554" stroke-width="2" /><polyline points="'+other+'" fill="none" stroke="#8b82aa" stroke-width="2" /></svg>';
-const paired=a.flatMap(r=>map.has(r.t)?[Math.abs(r.w-map.get(r.t).w)]:[]);const largest=paired.length?Math.max(...paired):null;
-$('comparison').innerHTML='<p><strong>Model comparison:</strong> '+(n(largest)?'Up to '+rd(largest)+' kt apart in sustained wind.':'Second model unavailable; no joint forecast match.')+'</p><small>Gustiness is a forecast-window spread, not a measured lull. Check local observations.</small>';
+$('comparison').textContent='';
 $('table').innerHTML='<table><thead><tr><th>Time</th><th>'+name+'</th><th>Gust</th><th>From</th><th>'+modelNames[1-m]+'</th><th>Gust</th><th>From</th><th>Rain</th></tr></thead><tbody>'+a.map(r=>{let z=map.get(r.t);return '<tr><td>'+clock(r.t)+'</td><td>'+rd(r.w)+' kt</td><td>'+rd(r.g)+' kt</td><td>'+compass(r.d)+'</td><td>'+rd(z?.w)+' kt</td><td>'+rd(z?.g)+' kt</td><td>'+compass(z?.d)+'</td><td>'+rd(r.rain)+'%</td></tr>'}).join('')+'</tbody></table>';
 }
 function drawWeek(){ $('week').innerHTML=Array.from({length:7},(_,k)=>{let d=dateAt(k),total=S.flatMap((_,i)=>windows(i,d)).length,avail=S.some((_,i)=>primary(i,d).a.length);return '<button data-day="'+d+'" aria-pressed="'+(day===d)+'">'+(k===0?'Today':k===1?'Tomorrow':label(d).split(',')[0])+'<small>'+label(d).replace(/^[^,]*,\s*/,'')+'</small><small>'+(total?total+' window'+(total>1?'s':''):avail?(S.some((_,i)=>dayVerdict(i,d).title==='Forecasts disagree')?'Forecasts differ':'No ideal session'):'No data')+'</small></button>'}).join('');$('week').querySelectorAll('button').forEach(b=>b.onclick=()=>{day=b.dataset.day;chosenHour=null;render(true);$('week').querySelector('[data-day="'+day+'"]').focus()});}
