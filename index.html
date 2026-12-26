@@ -309,7 +309,7 @@ body{background-color:#f7f0df;background-image:repeating-linear-gradient(0deg,tr
 <path d="M600 245 Q620 234 620 217 Q619 201 600 190 M600 190 q3 7 3 13 M600 190 q8 0 14 4" fill="none" stroke="#f3ad84" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><rect width="900" height="290" fill="url(#printGrain)" opacity=".7"/>
 </svg></div><div class="heroCopy"><span class="eyebrow">AUCKLAND · AOTEAROA</span><h1>For more days<br><span>on the water.</span></h1><p class="heroQuote">Life begins at 12 knots</p></div><a class="sightingSketch" href="https://www.facebook.com/groups/361229667368837/" target="_blank" rel="noopener" aria-label="Whale and dolphin watch. Last reported sighting 9 December 2026. Open local Facebook group."><span class="sightingNote"><span>Last reported sighting</span><strong><time datetime="2026-12-09">9 Dec 2026</time></strong><small>Whangaparāoa watch · alerts in test</small></span></a><figure class="postcard"><img src="mum-portrait.jpg" alt="Mum smiling at the beach with her foil board" width="750" height="1000"><figcaption>Mum, in her element</figcaption><div class="practiceNote"><strong>Working on…</strong><ul><li>Foot swaps</li><li>Toeside</li><li>Tacks</li></ul></div></figure></section><section class="windowBand"><p class="match" id="best" role="status">Checking the wind…</p><p id="why">Auckland local time · Forecasts, not live observations</p></section>
 <nav class="forecastSources" aria-label="Mum’s favourite forecast sources"><span>My forecast checks:</span><a class="action" href="https://www.metservice.com/marine/recreational/locations/hauraki" target="_blank" rel="noopener">MetService · Hauraki Gulf ↗</a><a class="action" href="https://www.metservice.com/marine/recreational/locations/waitemata" target="_blank" rel="noopener">MetService · Waitematā ↗</a><a class="action" href="https://www.predictwind.com/" target="_blank" rel="noopener">PredictWind ↗</a></nav><div class="head"><h2>Look ahead</h2><small id="updated" role="status">Loading 7-day forecast…</small></div><div id="week" class="week" aria-label="Select forecast day"></div>
-<div class="head" style="margin:6px 0 10px"><h2>Your spots</h2><small id="dayLabel"></small></div><div class="hourOverview"><span id="hourLabel">Tap an hour to compare all three spots.</span><button id="dayOverview" type="button" aria-pressed="true">Day overview</button></div><p class="sharedKey"><strong class="possibleKey">■ Possible</strong> · <strong class="goodKey">■ Good</strong> · <strong class="idealKey">■ Ideal</strong> — 10–11 kt is possible, 12–16 kt is good or ideal depending on direction. Gusts are shown for reference. Earlier hours are forecasts, not observations.</p><section id="spots" class="grid"></section>
+<div class="head" style="margin:6px 0 10px"><h2>Your spots</h2><small id="dayLabel"></small></div><div class="hourOverview"><span id="hourLabel">Tap an hour to compare all three spots.</span><button id="dayOverview" type="button" aria-pressed="true">Day overview</button></div><p class="sharedKey"><strong class="possibleKey">■ Possible</strong> · <strong class="goodKey">■ Good</strong> · <strong class="idealKey">■ Ideal</strong> — 10–11 kt (rounded) is possible, 12–16 kt is good or ideal depending on direction. Gusts are shown for reference. Earlier hours are forecasts, not observations.</p><section id="spots" class="grid"></section>
 
 <div class="lower"><section class="card chart"><div class="head"><h2 id="title">Hourly forecast</h2><small>kt · Auckland time</small></div><div class="spotTabs" role="group" aria-label="Hourly wind location"><button data-chart-spot="0" aria-pressed="true">Manly</button><button data-chart-spot="1" aria-pressed="false">Lake Pupuke</button><button data-chart-spot="2" aria-pressed="false">Pt Chev</button></div><details id="settings"><summary id="settingsLabel">Edit spot preferences</summary><div class="ruleSummary" id="ruleSummary"></div><form id="prefs"><div class="formgrid"><label>Minimum wind (kt)<input name="min" type="number" min="0" max="70" step="1" placeholder="Set your own"></label><label>Maximum wind (kt)<input name="max" type="number" min="0" max="70" step="1" placeholder="Set your own"></label><label>Minimum session<select name="duration"><option value="1">1 hour</option><option value="2">2 hours</option><option value="3">3 hours</option></select></label><label>Preferred wind from<select name="direction"><option value="MUM">Mum’s spot-specific rule</option><option value="">Any direction</option><option>N</option><option>NE</option><option>E</option><option>SE</option><option>S</option><option>SW</option><option>W</option><option>NW</option></select></label><label id="lightLimitLabel">Light wind max (kt)<input name="lightLimit" type="number" min="10" max="16" step="1" value="12"></label><label>Launch faces<select name="shore"><option value="">Not confirmed</option><option>N</option><option>NE</option><option>E</option><option>SE</option><option>S</option><option>SW</option><option>W</option><option>NW</option></select></label></div><div id="tidePrefs" hidden><label>Optional confirmed local high-tide override (HH:MM)<input name="tideTimes" placeholder="Automatic Auckland reference"></label><div class="formgrid"><label>Hours before high tide<input name="before" type="number" step=".5" min="0" max="6" placeholder="Confirm"></label><label>Hours after high tide<input name="after" type="number" step=".5" min="0" max="6" placeholder="Confirm"></label></div><p><small>Local Safeswim tide predictions are used when available. Otherwise the LINZ Auckland reference table (station 070, about 6 km from Pt Chev), 2026–2029, is shown as an estimate. Optional override from <a href="https://safeswim.org.nz/locations/point-chevalier" target="_blank" rel="noopener">Pt Chev local tides</a>. Your preferred window is preset to two hours either side; adjust here if needed. Check actual depth before launching.</small></p></div><button type="submit">Save preferences</button><small id="saved"></small></form></details><div id="chart" aria-live="polite"></div><div id="comparison"></div><details><summary>Hourly forecast table</summary><div id="table" class="scroll"></div></details></section>
 </div>
@@ -406,7 +406,9 @@ function directionOk(r,i,p){
  if(i===2)return north||(south&&r.w<=limit);
  return true;
 }
-function passes(r,i,d){const p=prefs[i];return validPrefs(p)&&r.light===1&&r.w>=p.min&&r.w<=p.max&&directionOk(r,i,p)&&!['Offshore','Side-offshore'].includes(orientation(r.d,p))&&tideOk(r,i,d)&&n(r.code)&&r.code<95}
+// Whole-knot minimum matches the displayed rounded values; maximum and site limits stay exact.
+function belowMin(w,p){return !n(w)||(w<p.min&&(!Number.isInteger(p.min)||rd(w)<p.min))}
+function passes(r,i,d){const p=prefs[i];return validPrefs(p)&&r.light===1&&!belowMin(r.w,p)&&r.w<=p.max&&directionOk(r,i,p)&&!['Offshore','Side-offshore'].includes(orientation(r.d,p))&&tideOk(r,i,d)&&n(r.code)&&r.code<95}
 const tierNames=['','Possible','Good','Ideal'],tierKinds=['','possible','good','ideal'];
 function preferredDirection(r,i,p){
  if(p.direction==='MUM'){
@@ -417,10 +419,10 @@ function preferredDirection(r,i,p){
 }
 function tier(r,i,d){
  const p=prefs[i];
- if(!r||!validPrefs(p)||r.light!==1||r.w<p.min||r.w>p.max||['Offshore','Side-offshore'].includes(orientation(r.d,p))||!tideOk(r,i,d)||!n(r.code)||r.code>=95)return 0;
+ if(!r||!validPrefs(p)||r.light!==1||belowMin(r.w,p)||r.w>p.max||['Offshore','Side-offshore'].includes(orientation(r.d,p))||!tideOk(r,i,d)||!n(r.code)||r.code>=95)return 0;
  // Pt Chev's explicit southerly cap and tide restrictions remain; Manly direction is advisory.
  if(i===2&&!directionOk(r,i,p))return 0;
- return rd(r.w)<12?1:preferredDirection(r,i,p)?3:2;
+ return r.w<p.min||rd(r.w)<12?1:preferredDirection(r,i,p)?3:2;
 }
 function upcoming(r,d){return d!==dateAt(0)||r.t.slice(0,13)>=now().slice(0,13)}
 function sessionOptions(i,d){
@@ -461,7 +463,7 @@ function rowReasons(r,i,d){
  if(!r)return ['Forecast data unavailable'];
  const p=prefs[i],reasons=[];
  if(!validPrefs(p))return ['Set your wind preferences'];
- if(r.w<p.min)reasons.push('Wind too light ('+prettyKt(r.w)+'; minimum '+p.min+' kt)');
+ if(belowMin(r.w,p))reasons.push('Wind too light ('+prettyKt(r.w)+'; minimum '+p.min+' kt)');
  else if(r.w>p.max)reasons.push('Wind above your '+p.max+' kt limit');
  if(!directionOk(r,i,p))reasons.push('Wind direction not preferred');
  if(['Offshore','Side-offshore'].includes(orientation(r.d,p)))reasons.push('Offshore wind');
@@ -484,7 +486,7 @@ function dayVerdict(i,d){
  const relevant=[...a,...b].filter(r=>r.light===1&&upcoming(r,d));
  if(!relevant.length)return {title:'No daylight wind forecast remaining',note:'Look ahead to tomorrow.',kind:''};
  const bestWind=relevant.sort((x,y)=>Math.abs(x.w-12)-Math.abs(y.w-12))[0];
- return {title:bestWind.w<p.min?'Lighter wind day':bestWind.w>p.max?'Wind above your range':'Check local conditions',note:prettyKt(bestWind.w)+' at '+clock(bestWind.t)+' · '+rowReasons(bestWind,i,d).join(' · '),kind:''};
+ return {title:belowMin(bestWind.w,p)?'Lighter wind day':bestWind.w>p.max?'Wind above your range':'Check local conditions',note:prettyKt(bestWind.w)+' at '+clock(bestWind.t)+' · '+rowReasons(bestWind,i,d).join(' · '),kind:''};
 }
 function displayedVerdict(i,d,first,m){
  if(chosenHour===null||!first)return dayVerdict(i,d);
